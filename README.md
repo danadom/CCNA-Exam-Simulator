@@ -158,11 +158,6 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - The React and Tailwind CSS communities
 - All contributors who help improve this study tool
 
-## 📧 Contact
-
-
-Project Link: [https://github.com/yourusername/ccna-practice-exam-simulator](https://github.com/yourusername/ccna-practice-exam-simulator)
-
 ---
 
 **Note**: This is a personal study tool and is not affiliated with or endorsed by Cisco Systems, Inc. CCNA is a registered trademark of Cisco Systems, Inc.
