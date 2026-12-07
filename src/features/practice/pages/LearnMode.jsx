@@ -27,11 +27,11 @@ export default function LearnMode() {
 
     if (questions.length === 0) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-page flex items-center justify-center">
                 <div className="text-center">
-                    <p className="text-gray-500 mb-4">No questions in this category yet.</p>
+                    <p className="text-muted mb-4">No questions in this category yet.</p>
                     <button
-                        className="px-4 py-2 rounded bg-gray-800 text-white hover:bg-gray-700"
+                        className="px-4 py-2 rounded bg-action text-on-action hover:bg-action-hover"
                         onClick={() => navigate('/practice')}
                     >
                         Back
@@ -85,18 +85,18 @@ function PracticeQuestion({ question: q }) {
     const isCorrect = (key) => Array.isArray(q.correctAnswer) && q.correctAnswer.includes(key)
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-page bg-canvas">
             <div className="max-w-3xl mx-auto px-6 py-8">
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                         <button
-                            className="px-3 py-1.5 rounded border border-gray-300 bg-white text-sm hover:bg-gray-50"
+                            className="px-3 py-1.5 rounded border border-line bg-surface text-sm hover:bg-canvas"
                             onClick={() => navigate('/practice')}
                         >
                             ← Back
                         </button>
                     </div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-secondary">
                         {state.currentQuestionIndex + 1} / {state.practiceQuestions.length}
                     </div>
                 </div>
@@ -109,7 +109,7 @@ function PracticeQuestion({ question: q }) {
                             src={imgSrc}
                             onError={onImgError}
                             alt={`Question ${q.id}`}
-                            className="max-h-72 object-contain"
+                            className="question-diagram max-h-72 object-contain"
                         />
                     </div>
                 )}
@@ -119,12 +119,12 @@ function PracticeQuestion({ question: q }) {
                         {options.map(([key, text]) => {
                             const selectedThis = selected.includes(key)
                             const base = 'w-full text-left rounded border p-3 transition-colors'
-                            let classes = 'border-gray-200 bg-white hover:bg-gray-50'
+                            let classes = 'border-line bg-surface hover:bg-canvas'
                             if (reveal) {
-                                if (isCorrect(key)) classes = 'border-emerald-300 bg-emerald-50'
-                                else if (selectedThis) classes = 'border-red-300 bg-red-50'
+                                if (isCorrect(key)) classes = 'border-success-border bg-success-subtle'
+                                else if (selectedThis) classes = 'border-danger-border bg-danger-subtle'
                             } else if (selectedThis) {
-                                classes = 'border-blue-300 bg-blue-50'
+                                classes = 'border-info-border bg-info-subtle'
                             }
                             return (
                                 <button
@@ -132,8 +132,14 @@ function PracticeQuestion({ question: q }) {
                                     className={`${base} ${classes}`}
                                     onClick={() => handleSelect(key)}
                                     disabled={reveal}
+                                    aria-pressed={selectedThis}
                                 >
                                     <span className="font-mono mr-2">{key}.</span>{text}
+                                    {reveal && (isCorrect(key) || selectedThis) && (
+                                        <span className="ml-2 text-xs font-semibold">
+                                            {isCorrect(key) ? '✓ Correct' : '✕ Your answer'}
+                                        </span>
+                                    )}
                                 </button>
                             )
                         })}
@@ -155,21 +161,21 @@ function PracticeQuestion({ question: q }) {
 
                 <div className="mt-6 flex items-center gap-3">
                     <button
-                        className="px-4 py-2 rounded border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-4 py-2 rounded border hover:bg-canvas disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={prevQuestion}
                         disabled={state.currentQuestionIndex === 0}
                     >
                         Prev
                     </button>
                     <button
-                        className="px-4 py-2 rounded border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-4 py-2 rounded border hover:bg-canvas disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={nextQuestion}
                         disabled={state.currentQuestionIndex >= state.practiceQuestions.length - 1}
                     >
                         Next
                     </button>
                     <button
-                        className="ml-auto px-4 py-2 rounded bg-gray-800 text-white hover:bg-gray-700"
+                        className="ml-auto px-4 py-2 rounded bg-action text-on-action hover:bg-action-hover"
                         onClick={toggleShowAnswer}
                     >
                         {reveal ? 'Hide Answer' : 'Show Answer'}
@@ -177,15 +183,15 @@ function PracticeQuestion({ question: q }) {
                 </div>
 
                 {reveal && (
-                    <div className="mt-6 rounded-lg border border-blue-200 bg-white shadow-sm">
-                        <div className="px-4 py-3 border-b border-blue-100 bg-blue-50/60 rounded-t-lg">
-                            <div className="text-sm font-semibold text-blue-900">Answer & Explanation</div>
+                    <div className="mt-6 rounded-lg border border-info-border bg-surface shadow-sm">
+                        <div className="px-4 py-3 border-b border-info-border bg-info-subtle rounded-t-lg">
+                            <div className="text-sm font-semibold text-info">Answer & Explanation</div>
                         </div>
                         <div className="px-4 py-4 space-y-3">
                             {isDrag && Array.isArray(q.correctAnswer) && q.correctAnswer.length > 0 && (
                                 <div>
-                                    <div className="text-sm font-medium text-gray-700 mb-2">Correct mapping</div>
-                                    <ul className="text-sm text-gray-800 list-disc pl-5">
+                                    <div className="text-sm font-medium text-secondary mb-2">Correct mapping</div>
+                                    <ul className="text-sm text-ink list-disc pl-5">
                                         {q.correctAnswer.map((t, idx) => {
                                             const m = /^L(\d+):R(\d+)$/.exec(t)
                                             if (!m) return <li key={idx}>{t}</li>
@@ -195,7 +201,7 @@ function PracticeQuestion({ question: q }) {
                                             const right = q.pairs?.[r]?.right ?? `R${r}`
                                             return (
                                                 <li key={idx}>
-                                                    {left} <span className="mx-1 text-gray-500">→</span> {right}
+                                                    {left} <span className="mx-1 text-muted">→</span> {right}
                                                 </li>
                                             )
                                         })}
@@ -204,8 +210,8 @@ function PracticeQuestion({ question: q }) {
                             )}
                             {q.explanation && (
                                 <div>
-                                    <div className="text-sm font-medium text-gray-700 mb-1">Explanation</div>
-                                    <p className="text-sm leading-relaxed text-gray-800">{q.explanation}</p>
+                                    <div className="text-sm font-medium text-secondary mb-1">Explanation</div>
+                                    <p className="text-sm leading-relaxed text-ink">{q.explanation}</p>
                                 </div>
                             )}
                         </div>

@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-secondary: var(--ink-secondary);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-info: var(--info);
+  --color-info-border: var(--info-line);
+  --color-info-subtle: var(--info-bg);
+  --color-info-raised: var(--info-raised);
+  --color-success: var(--success);
+  --color-success-border: var(--success-line);
+  --color-success-subtle: var(--success-bg);
+  --color-success-raised: var(--success-raised);
+  --color-success-action: var(--success-action);
+  --color-success-action-hover: var(--success-action-hover);
+  --color-danger: var(--danger);
+  --color-danger-border: var(--danger-line);
+  --color-danger-subtle: var(--danger-bg);
+  --color-danger-raised: var(--danger-raised);
+  --color-violet: var(--secondary);
+  --color-violet-border: var(--secondary-line);
+  --color-violet-subtle: var(--secondary-bg);
+  --color-violet-action: var(--secondary-action);
+  --color-violet-action-hover: var(--secondary-action-hover);
+}
+
+/* Borders use the same accessible palette even when a component omits a colour. */
+@layer base {
+  * { border-color: var(--line); }
+  body { font-family: ui-sans-serif, system-ui, sans-serif; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+  input, select, textarea {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  ::placeholder { color: var(--ink-muted); opacity: 1; }
+  ::selection { background: var(--info-raised); color: var(--ink); }
+  pre, code {
+    background: var(--surface-raised);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; }
+  code { padding: .1em .3em; border-radius: .25rem; }
+  pre code { padding: 0; }
+}
+
+@utility min-h-page { min-height: calc(100dvh - 4rem); }
+
+/* Never invert network diagrams: preserve their original labels and colours. */
+.question-diagram {
+  background: var(--diagram);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .75rem;
+}

@@ -27,18 +27,18 @@ export default function ExamReview() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-page bg-canvas">
       <div className="max-w-4xl mx-auto px-6 py-10">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold">Exam Review</h1>
             <div className="mt-1 flex items-center gap-3">
               <span className="text-lg font-semibold">{scaledScore}/1000</span>
-              <span className={`text-sm px-2 py-0.5 rounded ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+              <span className={`text-sm px-2 py-0.5 rounded ${passed ? 'bg-success-raised text-success' : 'bg-danger-raised text-danger'}`}>
                 {passed ? 'Passed' : 'Failed'} (≥{passingScore})
               </span>
             </div>
-            <p className="text-gray-600 mt-1">Raw: {correct}/{total} correct ({percent}%)</p>
+            <p className="text-secondary mt-1">Raw: {correct}/{total} correct ({percent}%)</p>
           </div>
           <div className="flex items-center gap-2">
             <button className="px-4 py-2 rounded border" onClick={() => navigate('/')}>Home</button>
@@ -51,8 +51,8 @@ export default function ExamReview() {
             const given = state.userAnswers[q.id] || []
             const isCorrect = validateAnswer(given, q.correctAnswer)
             return (
-              <div key={q.id} className={`rounded border p-4 ${isCorrect ? 'border-emerald-300 bg-emerald-50' : 'border-red-300 bg-red-50'}`}>
-                <div className="text-sm text-gray-600 mb-1">Q{i + 1}</div>
+              <div key={q.id} className={`rounded border p-4 ${isCorrect ? 'border-success-border bg-success-subtle' : given.length ? 'border-danger-border bg-danger-subtle' : 'border-line border-dashed bg-raised'}`}>
+                <div className="text-sm text-secondary mb-1">Q{i + 1} · {isCorrect ? 'Correct' : given.length ? 'Incorrect' : 'Unanswered'}</div>
                 <div className="font-medium mb-2">{q.question}</div>
                 <div className="text-sm">
                   {q.type === 'drag-drop' ? (
@@ -67,7 +67,7 @@ export default function ExamReview() {
                     </>
                   )}
                   {q.explanation && (
-                    <div className="text-gray-700"><span className="font-semibold">Explanation:</span> {q.explanation}</div>
+                    <div className="text-secondary"><span className="font-semibold">Explanation:</span> {q.explanation}</div>
                   )}
                 </div>
               </div>

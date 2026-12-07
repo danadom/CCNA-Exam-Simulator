@@ -15,12 +15,12 @@ export default function PracticeHome() {
     }, [questionsData])
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-page bg-canvas">
             <div className="max-w-3xl mx-auto px-6 py-10">
                 <div className="mb-4">
                     <Link
                         to="/"
-                        className="inline-flex items-center px-3 py-1.5 rounded border border-gray-300 bg-white text-sm hover:bg-gray-50"
+                        className="inline-flex items-center px-3 py-1.5 rounded border border-line bg-surface text-sm hover:bg-canvas"
                     >
                         ← Back
                     </Link>
@@ -29,7 +29,7 @@ export default function PracticeHome() {
 
                 {categories.length === 0 ? (
                     <div className="text-center py-10">
-                        <p className="text-gray-500">No questions available yet.</p>
+                        <p className="text-muted">No questions available yet.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -37,10 +37,10 @@ export default function PracticeHome() {
                             <Link
                                 key={cat}
                                 to={`/practice/${encodeURIComponent(cat)}`}
-                                className="rounded-lg border bg-white p-4 hover:shadow-sm"
+                                className="rounded-lg border bg-surface p-4 hover:shadow-sm"
                             >
                                 <div className="font-medium">{cat}</div>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-muted">
                                     {questionsData.filter(q => q?.category === cat).length} questions
                                 </div>
                             </Link>

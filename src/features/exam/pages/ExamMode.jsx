@@ -83,12 +83,12 @@ export default function ExamMode() {
   const canGoNext = isDrag ? (Array.isArray(selected) && q.pairs && selected.length === q.pairs.length) : selected.length > 0
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-page bg-canvas">
       <div className="max-w-3xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <button
-              className="px-3 py-1.5 rounded border border-gray-300 bg-white text-sm hover:bg-gray-50"
+              className="px-3 py-1.5 rounded border border-line bg-surface text-sm hover:bg-canvas"
               onClick={() => {
                 const confirmExit = window.confirm('Exit the exam? Your current progress will be lost.')
                 if (!confirmExit) return
@@ -98,21 +98,21 @@ export default function ExamMode() {
             >
               ← Back
             </button>
-            <div className="text-sm text-gray-600">Question {idx + 1} / {questions.length}</div>
+            <div className="text-sm text-secondary">Question {idx + 1} / {questions.length}</div>
           </div>
-          <div className="text-sm font-mono px-3 py-1 rounded bg-gray-900 text-white">{mm}:{ss}</div>
+          <div className="text-sm font-mono px-3 py-1 rounded bg-action text-on-action">{mm}:{ss}</div>
         </div>
 
         <h2 className="text-lg font-semibold mb-4">{q.question}</h2>
         {q.hasImage && (
           <div className="flex justify-center mb-4">
-            <img src={imgSrc} onError={onImgError} alt={`Question ${q.id}`} className="max-h-72 object-contain" />
+            <img src={imgSrc} onError={onImgError} alt={`Question ${q.id}`} className="question-diagram max-h-72 object-contain" />
           </div>
         )}
         {q.type !== 'drag-drop' ? (
           <div className="space-y-2">
             {Object.entries(q.options).map(([key, text]) => (
-              <button key={key} className={`w-full text-left rounded border p-3 ${selected.includes(key) ? 'border-blue-300 bg-blue-50' : 'border-gray-200 bg-white hover:bg-gray-50'}`} onClick={() => onSelect(key)}>
+              <button key={key} aria-pressed={selected.includes(key)} className={`w-full text-left rounded border p-3 ${selected.includes(key) ? 'border-info-border bg-info-subtle' : 'border-line bg-surface hover:bg-canvas'}`} onClick={() => onSelect(key)}>
                 <span className="font-mono mr-2">{key}.</span>{text}
               </button>
             ))}
@@ -128,7 +128,7 @@ export default function ExamMode() {
         )}
 
         <div className="mt-6 flex items-center gap-3">
-          <button className="ml-auto px-4 py-2 rounded bg-emerald-600 text-white disabled:opacity-50" disabled={!canGoNext} onClick={goNext}>
+          <button className="ml-auto px-4 py-2 rounded bg-success-action text-on-action disabled:opacity-50" disabled={!canGoNext} onClick={goNext}>
             {idx >= questions.length - 1 ? 'Finish Exam' : 'Next'}
           </button>
         </div>

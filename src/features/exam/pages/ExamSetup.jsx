@@ -38,21 +38,21 @@ export default function ExamSetup() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-page bg-canvas flex items-center justify-center px-4">
       <div className="w-full max-w-2xl">
-        <h1 className="text-3xl font-extrabold mb-8 text-center text-gray-900">Exam Setup</h1>
+        <h1 className="text-3xl font-extrabold mb-8 text-center text-ink">Exam Setup</h1>
 
-        <div className="space-y-8 bg-white rounded-xl p-6 shadow-md">
+        <div className="space-y-8 bg-surface rounded-xl p-6 shadow-md">
           {/* Category selection */}
           <div>
-            <label className="block text-lg font-semibold mb-3 text-center text-gray-900">Category</label>
+            <label className="block text-lg font-semibold mb-3 text-center text-ink">Category</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {categories.map(cat => {
                 const active = category === cat
                 return (
                   <button
                     key={cat}
-                    className={`w-full px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500' : 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-400'}`}
+                    className={`w-full px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-accent text-on-action hover:bg-accent-hover focus-visible:ring-info-border' : 'bg-raised text-ink hover:bg-hover focus-visible:ring-line-strong'}`}
                     onClick={() => {
                       setCategory(cat)
                       // Reset question count to a valid option for new pool
@@ -73,7 +73,7 @@ export default function ExamSetup() {
 
           {/* Number of questions */}
           <div>
-            <label className="block text-lg font-semibold mb-3 text-center text-gray-900">Number of questions</label>
+            <label className="block text-lg font-semibold mb-3 text-center text-ink">Number of questions</label>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {questionOptions.map(opt => {
                 const active = questionCount === opt
@@ -83,7 +83,7 @@ export default function ExamSetup() {
                   <button
                     key={String(opt)}
                     disabled={disabled}
-                    className={`px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500' : 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-400'} ${disabled ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
+                    className={`px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-success-action text-on-action hover:bg-success-action-hover focus-visible:ring-success-border' : 'bg-raised text-ink hover:bg-hover focus-visible:ring-line-strong'} ${disabled ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
                     onClick={() => setQuestionCount(opt)}
                   >
                     {opt === 'All' ? `All (${poolSize})` : opt}
@@ -91,19 +91,19 @@ export default function ExamSetup() {
                 )
               })}
             </div>
-            <p className="text-sm text-gray-600 mt-2 text-center">Available in selected category: {filtered.length}</p>
+            <p className="text-sm text-secondary mt-2 text-center">Available in selected category: {filtered.length}</p>
           </div>
 
           {/* Timer selection */}
           <div>
-            <label className="block text-lg font-semibold mb-3 text-center text-gray-900">Timer (minutes)</label>
+            <label className="block text-lg font-semibold mb-3 text-center text-ink">Timer (minutes)</label>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {timerOptions.map(opt => {
                 const active = timer === opt
                 return (
                   <button
                     key={opt}
-                    className={`px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500' : 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-400'}`}
+                    className={`px-4 py-3 rounded-lg text-base font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 ${active ? 'bg-violet-action text-on-action hover:bg-violet-action-hover focus-visible:ring-violet-border' : 'bg-raised text-ink hover:bg-hover focus-visible:ring-line-strong'}`}
                     onClick={() => setTimer(opt)}
                   >
                     {opt}
@@ -114,8 +114,8 @@ export default function ExamSetup() {
           </div>
 
           <div className="flex items-center justify-center gap-4 pt-2">
-            <button className="px-5 py-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-base font-semibold shadow-sm" onClick={() => navigate('/')}>Back</button>
-            <button className="px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-base font-semibold shadow-sm" onClick={handleStart}>Start Exam</button>
+            <button className="px-5 py-2.5 rounded-lg bg-raised hover:bg-hover text-base font-semibold shadow-sm" onClick={() => navigate('/')}>Back</button>
+            <button className="px-6 py-2.5 rounded-lg bg-success-action hover:bg-success-action-hover text-on-action text-base font-semibold shadow-sm" onClick={handleStart}>Start Exam</button>
           </div>
         </div>
       </div>

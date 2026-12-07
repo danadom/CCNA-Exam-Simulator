@@ -1,0 +1,84 @@
+/* One palette for every screen. Components use semantic Tailwind utilities. */
+:root {
+  color-scheme: light;
+  --canvas: #f6f7fb;
+  --surface: #ffffff;
+  --surface-raised: #eef1f6;
+  --surface-hover: #e4e9f1;
+  --ink: #172033;
+  --ink-secondary: #43516a;
+  --ink-muted: #59667d;
+  --line: #c4cdda;
+  --line-strong: #8795ab;
+  --action: #25334b;
+  --action-hover: #162237;
+  --on-action: #ffffff;
+  --accent: #2456ce;
+  --accent-hover: #1d46a8;
+  --info: #214da7;
+  --info-bg: #edf3ff;
+  --info-raised: #dce8ff;
+  --info-line: #527bbf;
+  --success: #12663f;
+  --success-bg: #eaf8ef;
+  --success-raised: #cff0dd;
+  --success-line: #3d8b61;
+  --success-action: #087c50;
+  --success-action-hover: #066540;
+  --danger: #a42637;
+  --danger-bg: #fff0f1;
+  --danger-raised: #ffdce2;
+  --danger-line: #c15f73;
+  --secondary: #5140a8;
+  --secondary-bg: #f1effc;
+  --secondary-line: #b2a7e1;
+  --secondary-action: #5944c6;
+  --secondary-action-hover: #4936aa;
+  --diagram: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #181c24;
+  --surface: #222834;
+  --surface-raised: #2c3544;
+  --surface-hover: #354156;
+  --ink: #edf1f8;
+  --ink-secondary: #c4cede;
+  --ink-muted: #a8b5c9;
+  --line: #4a5870;
+  --line-strong: #72849f;
+  --action: #cbd9f4;
+  --action-hover: #e1eaff;
+  --on-action: #182238;
+  --accent: #a8c7ff;
+  --accent-hover: #c7dcff;
+  --info: #b3ceff;
+  --info-bg: #233554;
+  --info-raised: #2c446c;
+  --info-line: #739cdb;
+  --success: #92e4b7;
+  --success-bg: #203d31;
+  --success-raised: #28523f;
+  --success-line: #67b18b;
+  --success-action: #92e4b7;
+  --success-action-hover: #b1f0cd;
+  --danger: #ffb6c1;
+  --danger-bg: #472b35;
+  --danger-raised: #5b3442;
+  --danger-line: #d08b9e;
+  --secondary: #cec1ff;
+  --secondary-bg: #332e4e;
+  --secondary-line: #a291d4;
+  --secondary-action: #cec1ff;
+  --secondary-action-hover: #e0d7ff;
+  /* Keep original diagram colours, including dark labels and transparent pixels. */
+  --diagram: #ffffff;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+}

@@ -85,45 +85,45 @@ export default function DragMatch({ pairs = [], value = [], onChange, reveal = f
   return (
     <div className="grid md:grid-cols-2 gap-4">
       {/* Left panel */}
-      <div className="rounded-lg border bg-blue-50/60 border-blue-100 p-3">
-        <div className="text-sm font-medium mb-2 text-blue-800">Match these</div>
+      <div className="rounded-lg border bg-info-subtle border-info-border p-3">
+        <div className="text-sm font-medium mb-2 text-info">Match these</div>
         <div className="space-y-2 max-h-96 overflow-auto pr-1">
           {pairs.map((p, lIdx) => {
             const rIdx = assigned[lIdx]
             const correct = isCorrectSlot(lIdx)
-            let slotClasses = 'border-gray-200 bg-white'
+            let slotClasses = 'border-line bg-surface'
             if (reveal) {
-              if (correct === true) slotClasses = 'border-emerald-400 bg-emerald-50 ring-2 ring-emerald-200'
-              else if (rIdx !== null) slotClasses = 'border-red-400 bg-red-50 ring-2 ring-red-200'
-              else slotClasses = 'border-gray-200 bg-white opacity-75'
+              if (correct === true) slotClasses = 'border-success-border bg-success-subtle ring-2 ring-success-border'
+              else if (rIdx !== null) slotClasses = 'border-danger-border bg-danger-subtle ring-2 ring-danger-border'
+              else slotClasses = 'border-line border-dashed bg-surface'
             }
             return (
               <div key={lIdx}
                    onDrop={(e) => onDropOnLeft(e, lIdx)}
                    onDragOver={allowDrop}
                    className={`flex items-center justify-between rounded border p-3 min-h-12 ${slotClasses}`}>
-                <div className="mr-2 text-gray-800">{p.left}</div>
+                <div className="mr-2 text-ink">{p.left}</div>
                 <div className="flex items-center gap-2">
                   {rIdx !== null ? (
                     <div className="flex items-center gap-2">
                       <span className={`inline-flex items-center gap-2 rounded px-2 py-1 text-sm border ${reveal
                         ? (correct === true
-                          ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
-                          : 'bg-red-100 border-red-300 text-red-900')
-                        : 'bg-blue-100 border-blue-300 text-blue-900'}`}>
+                          ? 'bg-success-raised border-success-border text-success'
+                          : 'bg-danger-raised border-danger-border text-danger')
+                        : 'bg-info-raised border-info-border text-info'}`}>
                         {pairs[rIdx]?.right}
                         {reveal && (
-                          <span className={`font-bold ${correct === true ? 'text-emerald-600' : 'text-red-600'}`} aria-hidden>
+                          <span className={`font-bold ${correct === true ? 'text-success' : 'text-danger'}`} aria-hidden>
                             {correct === true ? '✓' : '✕'}
                           </span>
                         )}
                       </span>
                       {!reveal && (
-                        <button className="text-xs text-gray-600 underline" onClick={() => onRemove(lIdx)}>remove</button>
+                        <button className="text-xs text-secondary underline" onClick={() => onRemove(lIdx)}>remove</button>
                       )}
                     </div>
                   ) : (
-                    <span className="text-xs text-gray-400">drop here</span>
+                    <span className="text-xs text-muted">drop here</span>
                   )}
                 </div>
               </div>
@@ -133,19 +133,19 @@ export default function DragMatch({ pairs = [], value = [], onChange, reveal = f
       </div>
 
       {/* Right panel */}
-      <div className="rounded-lg border bg-indigo-50/60 border-indigo-100 p-3">
-        <div className="text-sm font-medium mb-2 text-indigo-800">Options</div>
+      <div className="rounded-lg border bg-violet-subtle border-violet-border p-3">
+        <div className="text-sm font-medium mb-2 text-violet">Options</div>
         <div className="flex flex-wrap gap-2 max-h-96 overflow-auto">
           {unassignedRight.map(item => (
             <div key={item.idx}
                  draggable={!reveal}
                  onDragStart={(e) => onDragStart(e, item.idx)}
-                 className={`cursor-move select-none inline-block rounded px-3 py-2 border text-sm ${reveal ? 'bg-gray-100 border-gray-200 text-gray-500' : 'bg-white border-gray-300 hover:bg-gray-50'}`}>
+                 className={`cursor-move select-none inline-block rounded px-3 py-2 border text-sm ${reveal ? 'bg-raised border-line text-muted' : 'bg-surface border-line hover:bg-canvas'}`}>
               {item.text}
             </div>
           ))}
           {!unassignedRight.length && (
-            <div className="text-xs text-gray-500">All options are placed</div>
+            <div className="text-xs text-muted">All options are placed</div>
           )}
         </div>
       </div>
