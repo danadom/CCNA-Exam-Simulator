@@ -23,13 +23,12 @@ function reducer(state, action) {
         case 'SET_MODE':
             return { ...state, mode: action.payload }
 
-        case 'SET_CATEGORY':
-            return { ...state, category: action.payload }
-
-        case 'SET_PRACTICE_QUESTIONS':
+        case 'SET_PRACTICE':
             return {
                 ...state,
-                practiceQuestions: action.payload,
+                mode: 'practice',
+                category: action.payload.category,
+                practiceQuestions: action.payload.questions,
                 currentQuestionIndex: 0,
                 showAnswer: false
             }
@@ -125,9 +124,7 @@ export function AppProvider({ children }) {
 
         // Mode setup functions
         const setPractice = (category, list) => {
-            dispatch({ type: 'SET_MODE', payload: 'practice' })
-            dispatch({ type: 'SET_CATEGORY', payload: category })
-            dispatch({ type: 'SET_PRACTICE_QUESTIONS', payload: list })
+            dispatch({ type: 'SET_PRACTICE', payload: { category, questions: list } })
         }
 
         const startExam = (list, settings) => {

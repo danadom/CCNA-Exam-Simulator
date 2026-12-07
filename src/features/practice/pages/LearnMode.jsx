@@ -7,55 +7,25 @@ import filterByCategory from '../../../utils/filterByCategory.js'
 export default function LearnMode() {
     const { category: catParam } = useParams()
     const navigate = useNavigate()
-    const { state, questionsData, setPractice, nextQuestion, prevQuestion, toggleShowAnswer, answerQuestion } = useApp()
-    const category = decodeURIComponent(catParam || '')
-
-    const questions = useMemo(() => {
-        if (!Array.isArray(questionsData) || questionsData.length === 0) {
-            return []
-        }
-        return filterByCategory(questionsData, category)
-    }, [questionsData, category])
+    const { state, questionsData, setPractice } = useApp()
+    // React Router already decodes route parameters.
+    const category = catParam || ''
+    const questions = useMemo(
+        () => filterByCategory(questionsData, category),
+        [questionsData, category]
+    )
+    const isReady = state.mode === 'practice'
+        && state.category === category
+        && state.practiceQuestions.length === questions.length
+        && state.practiceQuestions.every((question, index) => question === questions[index])
 
     useEffect(() => {
-        if (!category) {
-            navigate('/practice')
-            return
-        }
-        if (!questions?.length) return
-        // initialize practice list if changed
-        if (state.category !== category || state.practiceQuestions.length !== questions.length) {
+        if (questions.length > 0 && !isReady) {
             setPractice(category, questions)
         }
-    }, [category, questions, setPractice, state.category, state.practiceQuestions.length, navigate])
+    }, [category, questions, isReady, setPractice])
 
-    // Get current question
-    const q = state.practiceQuestions[state.currentQuestionIndex]
-
-    // Initialize state with current question data
-    const [selected, setSelected] = useState([])
-
-    // Calculate default image path based on current question
-    const defaultPng = useMemo(() => {
-        return q?.hasImage ? (q.imagePath || `/question-${q.id}.png`) : ''
-    }, [q?.hasImage, q?.imagePath, q?.id])
-
-    const [imgSrc, setImgSrc] = useState(defaultPng)
-
-    // Reset selected answers when question changes
-    useEffect(() => {
-        setSelected([])
-    }, [state.currentQuestionIndex])
-
-    // Update image source when defaultPng changes
-    useEffect(() => {
-        if (defaultPng !== imgSrc) {
-            setImgSrc(defaultPng)
-        }
-    }, [defaultPng]) // Remove imgSrc from dependencies to avoid infinite loop
-
-    // NOW you can do conditional returns AFTER all hooks
-    if (!q) {
+    if (questions.length === 0) {
         return (
             <div className="min-h-screen flex items-center justify-center">
                 <div className="text-center">
@@ -70,6 +40,21 @@ export default function LearnMode() {
             </div>
         )
     }
+
+    // Never render an empty or stale session while its route is being initialized.
+    if (!isReady) return null
+
+    const q = state.practiceQuestions[state.currentQuestionIndex]
+    return <PracticeQuestion key={`${category}:${q.id}`} question={q} />
+}
+
+function PracticeQuestion({ question: q }) {
+    const navigate = useNavigate()
+    const { state, nextQuestion, prevQuestion, toggleShowAnswer, answerQuestion } = useApp()
+    const [selected, setSelected] = useState([])
+    const [imgSrc, setImgSrc] = useState(
+        q.hasImage ? (q.imagePath || `/question-${q.id}.png`) : ''
+    )
 
     const options = q?.options ? Object.entries(q.options) : []
     const reveal = state.showAnswer
